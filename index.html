@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Minha Dieta</title>
+<meta name="claude:search" content="Diário de dieta em português: marca refeições feitas, soma proteína e água, programa a semana e gera a lista de compras semanal ou mensal.">
+<style>
+:root{--bg:#f0f3ee;--card:#fff;--tx:#17221a;--mu:#5a685d;--ac:#2c6e3f;--bad:#b3372f;--ln:#d6ddd3;color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#101712;--card:#1a241d;--tx:#e8efe9;--mu:#9daea1;--ac:#69c283;--bad:#ff8279;--ln:#2e3b31;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#101712;--card:#1a241d;--tx:#e8efe9;--mu:#9daea1;--ac:#69c283;--bad:#ff8279;--ln:#2e3b31;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 system-ui,sans-serif}
+main{max-width:560px;margin:auto;padding:12px}
+nav,.r{display:flex;gap:6px;margin:8px 0;flex-wrap:wrap}
+button,select,input{font:inherit;color:inherit;background:var(--card);border:1px solid var(--ln);border-radius:8px;padding:8px}
+nav button,.r button{flex:1}
+select,input[type=date]{width:100%}
+.on{background:var(--ac);color:var(--bg);border-color:var(--ac)}
+.no{background:var(--bad);color:var(--bg);border-color:var(--bad)}
+section{background:var(--card);border-radius:12px;padding:12px;margin-bottom:10px}
+h2{font-size:1.05rem;margin:0 0 6px}
+small{color:var(--mu);display:block}
+progress{width:100%;accent-color:var(--ac)}
+label.c{display:flex;gap:8px;padding:5px 0}
+.bad{color:var(--bad)}
+</style>
+</head>
+<body><main><nav id="nav"></nav><div id="v"></div></main>
+<script>
+const I={ovo:["Ovos","un"],leite:["Leite","mL"],queijo:["Queijo minas/coalho","g"],pao:["Pão integral","fatias"],ban:["Bananas","un"],fruta:["Outras frutas","un"],tap:["Goma de tapioca","g"],cus:["Flocão de milho","g"],aveia:["Aveia","g"],whey:["Whey","g"],pasta:["Pasta de amendoim","g"],iogn:["Iogurte natural/grego sem açúcar","g"],iogp:["Iogurte proteico","potes"],gran:["Granola","g"],peru:["Peito de peru","g"],frango:["Frango (cru)","g"],carne:["Carne magra (crua)","g"],peixe:["Tilápia/salmão (cru)","g"],arroz:["Arroz (cru)","g"],feij:["Feijão (cru)","g"],leg:["Legumes e salada","g"],azeite:["Azeite","mL"],barra:["Barra de proteína","un"],cast:["Castanhas","g"],manga:["Mangas","un"],atum:["Atum","latas"],req:["Requeijão light","g"],wrap:["Wrap integral","un"],bat:["Batata ou mandioca","g"],mac:["Macarrão (cru)","g"],molho:["Molho de tomate","g"],creme:["Creme de leite light","g"],palha:["Batata palha","g"],pizza:["Massa fina de pizza","un"],mel:["Mel","g"]};
+const base="arroz:55 feij:40 leg:125 azeite:10";
+const M=[
+["Café da manhã",[["A: ovos, queijo, pão, banana, leite",38,"ovo:3 queijo:30 pao:2 ban:1 leite:200"],["B: tapioca, ovos, queijo, leite, fruta",26,"tap:60 ovo:2 queijo:30 leite:200 fruta:1"],["C: cuscuz, ovos, queijo, banana",24,"cus:60 ovo:2 queijo:30 ban:1"],["C + iogurte proteico",40,"cus:60 ovo:2 queijo:30 ban:1 iogp:1"],["D: aveia, leite, whey, banana, pasta",44,"aveia:60 leite:250 whey:30 ban:1 pasta:15"]]],
+["Lanche da manhã",[["A: shake com aveia e pasta",42,"whey:30 ban:1 aveia:40 pasta:15 leite:250"],["B1: iogurte natural, whey, granola, fruta",33,"iogn:170 whey:30 gran:30 fruta:1"],["B2: iogurte proteico, granola, fruta",20,"iogp:1 gran:30 fruta:1"],["C: sanduíche de peru e queijo",23,"pao:2 peru:60 queijo:30"],["D: barra e castanhas",24,"barra:1 cast:30"],["E: vitamina de manga com whey",37,"leite:250 manga:1 aveia:30 whey:30"]]],
+["Almoço",[["Frango, arroz, feijão, salada",60,"frango:230 "+base],["Carne, arroz, feijão, salada",60,"carne:230 "+base],["Peixe, arroz, feijão, salada",55,"peixe:220 "+base],["Frango, batata/mandioca, feijão",60,"frango:230 bat:200 feij:40 leg:125 azeite:10"]]],
+["Lanche da tarde",[["A: sanduíche de frango e fruta",29,"pao:2 frango:80 queijo:30 fruta:1"],["B1: iogurte natural, whey, granola",35,"iogn:200 whey:30 gran:40 ban:1"],["B2: iogurte proteico, granola",24,"iogp:1 gran:40 ban:1"],["C: crepioca de frango",30,"ovo:1 tap:30 frango:80 queijo:30"],["D: ovos, pão, fruta",17,"ovo:2 pao:2 fruta:1"],["D + iogurte proteico",35,"ovo:2 pao:2 fruta:1 iogp:1"],["E: iogurte proteico, banana, aveia",22,"iogp:1 ban:1 aveia:30"],["F: wrap de atum",28,"wrap:1 atum:1 req:30"]]],
+["Jantar",[["A: carne/frango, arroz, feijão",50,"frango:230 "+base],["B: peixe, batata, salada",45,"peixe:235 bat:250 leg:125 azeite:10"],["C: omelete, arroz, salada",40,"ovo:3 queijo:40 arroz:55 leg:125"],["D: macarrão com carne",48,"mac:90 carne:200 molho:100 queijo:20"],["E: escondidinho",45,"bat:200 carne:200 queijo:30"],["F: strogonoff de frango",45,"frango:200 creme:50 arroz:55 palha:100"],["G: pizza caseira (2 pedaços)",40,"pizza:1 frango:100 queijo:40"]]],
+["Ceia (opcional)",[["Iogurte natural, whey, mel",30,"iogn:200 whey:30 mel:15"],["Iogurte proteico",17,"iogp:1"],["2 ovos cozidos",12,"ovo:2"],["Leite com whey",23,"leite:200 whey:15"]]]];
+const WD=["Domingo","Segunda","Terça","Quarta","Quinta","Sexta","Sábado"],KEY="dieta1",$=s=>document.querySelector(s);
+let D={plan:null,log:{},buy:{}},tab="Hoje",date=new Date().toLocaleDateString("sv"),wd=1,mult=1,warn="";
+try{D=Object.assign(D,JSON.parse(localStorage.getItem(KEY)))}catch(e){}
+D.plan=D.plan||WD.map((_,d)=>M.map((m,i)=>i==5?-1:d%Math.min(m[1].length,3)));
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){warn="Não foi possível salvar neste aparelho."}};
+const noon=d=>new Date(d+"T12:00"),get=()=>D.log[date]||{m:{},agua:0};
+const log=()=>D.log[date]||(D.log[date]={m:{},agua:0});
+const chosen=(d,i)=>D.log[d]?.m[i]?.opt??D.plan[noon(d).getDay()][i];
+const prot=d=>M.reduce((s,m,i)=>s+(D.log[d]?.m[i]?.st=="ok"?m[1][chosen(d,i)]?.[1]||0:0),0);
+const sel=(i,v,attr)=>`<select ${attr} aria-label="${M[i][0]}">${i==5?'<option value="-1">Sem ceia</option>':""}${M[i][1].map((o,j)=>`<option value="${j}" ${j==v?"selected":""}>${o[0]} (${o[1]} g prot.)</option>`).join("")}</select>`;
+function detail(i,v){const o=M[i][1][v];return o?o[2].split(" ").map(s=>{const[k,q]=s.split(":");return`${I[k][0]} ${q} ${I[k][1]}`}).join(", "):""}
+function render(){
+$("#nav").innerHTML=["Hoje","Semana","Compras","Progresso","Dicas"].map(t=>`<button data-tab="${t}" class="${t==tab?"on":""}">${t}</button>`).join("");
+let h=warn?`<p class="bad">${warn}</p>`:"";
+if(tab=="Hoje"){const l=get(),p=prot(date),miss=Object.values(l.m).filter(x=>x.st&&x.st!="ok").length;
+h+=`<section><input type="date" id="dt" value="${date}" aria-label="Dia"><h2>${p} de 150 g de proteína</h2><progress max="150" value="${p}" aria-label="Proteína"></progress>${miss?`<b class="bad">${miss} refeição(ões) fora do plano</b>`:""}<div class="r"><button data-w="-1">−</button><button data-w="1">Água: ${(l.agua*.5).toFixed(1)} L (+500 mL)</button></div><label class="c"><input type="checkbox" id="crea" ${l.crea?"checked":""}> Creatina de hoje (3 a 5 g)</label></section>`;
+M.forEach((m,i)=>{const e=l.m[i]||{},v=chosen(date,i);
+h+=`<section><h2>${m[0]}</h2>${sel(i,v,`data-opt="${i}"`)}<small>${detail(i,v)}</small><div class="r">${[["ok","Fiz"],["troca","Troquei"],["pulei","Pulei"]].map(([k,t])=>`<button data-m="${i}" data-s="${k}" class="${e.st==k?(k=="ok"?"on":"no"):""}">${t}</button>`).join("")}</div></section>`})}
+else if(tab=="Semana"){h+=`<nav>${WD.map((n,d)=>`<button data-wd="${d}" class="${d==wd?"on":""}">${n.slice(0,3)}</button>`).join("")}</nav><section><h2>${WD[wd]}</h2>${M.map((m,i)=>`<small>${m[0]}</small>${sel(i,D.plan[wd][i],`data-plan="${i}"`)}`).join("")}<small>Proteína planejada: ${D.plan[wd].reduce((s,v,i)=>s+(M[i][1][v]?.[1]||0),0)} g</small><div class="r"><button id="copy">Copiar este dia para seg a sex</button></div></section>`}
+else if(tab=="Compras"){const s={};D.plan.forEach(d=>d.forEach((v,i)=>M[i][1][v]?.[2].split(" ").forEach(x=>{const[k,q]=x.split(":");s[k]=(s[k]||0)+ +q})));
+h+=`<section><div class="r"><button data-x="1" class="${mult==1?"on":""}">Semana</button><button data-x="4" class="${mult==4?"on":""}">4 semanas</button></div><small>Calculada pela aba Semana, para 1 pessoa. Carnes e grãos em peso cru (estimativa). Compre frutas, verduras e iogurte a cada semana.</small>${Object.keys(I).filter(k=>s[k]).map(k=>{let q=s[k]*mult,u=I[k][1];if(u=="g"&&q>=1000){q=(q/1000).toFixed(1);u="kg"}else if(u=="mL"&&q>=1000){q=(q/1000).toFixed(1);u="L"}return`<label class="c"><input type="checkbox" data-buy="${k}" ${D.buy[k]?"checked":""}> ${I[k][0]}: ${q} ${u}</label>`}).join("")}<label class="c"><input type="checkbox" data-buy="cr" ${D.buy.cr?"checked":""}> Creatina: ${28*mult} a ${35*mult} g</label><div class="r"><button id="clr">Desmarcar tudo</button></div></section>`}
+else if(tab=="Progresso"){const days=[...Array(14)].map((_,n)=>{const d=new Date();d.setDate(d.getDate()-n);return d.toLocaleDateString("sv")});
+h+=`<section><h2>Últimos 14 dias</h2>${days.filter(d=>D.log[d]).map(d=>{const bad=M.slice(0,5).map((m,i)=>D.log[d].m[i]?.st=="ok"?"":m[0]+(D.log[d].m[i]?.st=="troca"?" (troca)":D.log[d].m[i]?.st?" (pulada)":" (sem registro)")).filter(Boolean);return`<p><b>${noon(d).toLocaleDateString("pt-BR")}</b>: ${5-bad.length}/5 refeições, ${prot(d)} g<small class="${bad.length?"bad":""}">${bad.join(", ")||"Dia completo"}</small></p>`}).join("")||"<small>Marque uma refeição na aba Hoje para começar.</small>"}</section>`}
+else h+=[["Preparo de domingo","Cozinhe arroz e feijão, grelhe frango e carne e monte as marmitas. Congele o que for para depois de 3 dias."],["Dias de cirurgia","Deixe shake, barra e castanhas na mochila na véspera, e marmita pronta."],["Plano B","Sem tempo: iogurte proteico + fruta, ou leite + whey. Melhor que pular."],["Se errar","Volte na refeição seguinte. Não compense cortando ou dobrando comida."],["Ajuste","Pese-se 1x por semana. Sem ganho em 2 a 3 semanas: mais 30 a 50 g de arroz ou pão por refeição. Ganho acima de 1 kg por mês: reduza."],["Meta da semana","Mire em 80 a 90% das refeições feitas. Constância vale mais que perfeição."]].map(([t,x])=>`<section><h2>${t}</h2>${x}</section>`).join("");
+$("#v").innerHTML=h}
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+if(d.tab)tab=d.tab;
+else if(d.m){const m=log().m,x=m[d.m]||(m[d.m]={});x.opt=chosen(date,+d.m);x.st=x.st==d.s?null:d.s}
+else if(d.w){const l=log();l.agua=Math.max(0,l.agua+ +d.w)}
+else if(d.wd)wd=+d.wd;
+else if(d.x)mult=+d.x;
+else if(b.id=="copy"){for(let i=1;i<6;i++)D.plan[i]=[...D.plan[wd]]}
+else if(b.id=="clr")D.buy={};
+save();render()});
+document.addEventListener("change",e=>{const t=e.target,d=t.dataset;
+if(t.id=="dt")date=t.value||date;
+else if(t.id=="crea")log().crea=t.checked;
+else if(d.opt){const m=log().m;(m[d.opt]||(m[d.opt]={})).opt=+t.value}
+else if(d.plan)D.plan[wd][+d.plan]=+t.value;
+else if(d.buy)D.buy[d.buy]=t.checked;
+save();render()});
+render();
+</script>
+</body>
+</html>
